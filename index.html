@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivam Kumar - Software & Blockchain Developer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Reset & Global Styles --- */
+        :root {
+            --color-primary: #0f172a; /* deep navy */
+            --color-accent: #00bcd4; /* cyber blue */
+            --color-secondary: #38bdf8; /* bright cyan */
+            --color-text: #e2e8f0; /* soft white */
+            --color-text-dim: #94a3b8; /* dimmer text */
+            --color-bg-light: #1e293b; /* navy light */
+            
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: linear-gradient(180deg, var(--color-primary) 0%, #0a101e 100%);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Particle Canvas (Hero BG) --- */
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 7rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--color-secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--color-accent);
+            border-radius: 2px;
+            margin: 0.5rem auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-primary);
+            border: 2px solid var(--color-accent);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent);
+        }
+        
+        .btn-glow {
+            box-shadow: 0 0 5px var(--color-accent), 0 0 15px var(--color-accent);
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-secondary);
+            border-color: var(--color-secondary);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px var(--color-accent), 0 0 15px var(--color-accent); }
+            50% { box-shadow: 0 0 10px var(--color-accent), 0 0 25px var(--color-accent); }
+            100% { box-shadow: 0 0 5px var(--color-accent), 0 0 15px var(--color-accent); }
+        }
+
+        /* --- Header & Navigation --- */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        #main-header.scrolled {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        #navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        
+        #navbar .logo span {
+            color: var(--color-accent);
+        }
+
+        #navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        #navbar ul li {
+            margin-left: 1.25rem; /* Reduced margin to fit new item */
+        }
+
+        #navbar ul li a {
+            text-decoration: none;
+            color: var(--color-text-dim);
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+            font-size: 0.85rem; /* Reduced font-size to fit new item */
+        }
+
+        #navbar ul li a:hover {
+            color: var(--color-text);
+        }
+
+        #navbar ul li a::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        #navbar ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Nav */
+        .hamburger-btn {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .hamburger-btn .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px 0;
+            background: var(--color-text);
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px; /* Offset for header */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        #hero .tagline {
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+            font-family: var(--font-secondary);
+        }
+        
+        #hero .intro-text {
+            font-size: 1.1rem;
+            color: var(--color-text-dim);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-buttons .btn {
+            margin: 0 0.5rem;
+        }
+
+        /* --- About Me Section --- */
+        #about .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-photo {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            background: url('https://placehold.co/300x300/1e293b/e2e8f0?text=Shivam+Kumar') no-repeat center center/cover;
+            border-radius: 1.5rem; /* 24px */
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.2);
+            border: 4px solid var(--color-accent);
+            justify-self: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.75rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            color: var(--color-text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Stats Section --- */
+        #stats {
+            padding-top: 0; /* Sits right below "About" */
+            padding-bottom: 7rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            background: var(--color-bg-light);
+            border-radius: 1rem;
+            padding: 3rem;
+            border: 1px solid #334155;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item h2 {
+            font-size: 3rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--color-text-dim);
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--color-bg-light);
+            border: 1px solid #334155;
+            padding: 2rem;
+            border-radius: 1rem; /* 16px */
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.1);
+        }
+        
+        .skill-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-card h3 svg {
+            width: 24px;
+            height: 24px;
+            margin-right: 0.5rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            color: var(--color-text-dim);
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .skill-card li::before {
+            content: '✓';
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--color-bg-light);
+            border: 1px solid #334155;
+            border-radius: 1rem; /* 16px */
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .project-card-content {
+            padding: 2rem;
+            transform: translateZ(20px); /* Keep content "above" the glow */
+        }
+        
+        .project-card h3 {
+            font-size: 1.4rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-card p {
+            color: var(--color-text-dim);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .project-card .tech-stack {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 600;
+            margin-right: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .project-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Card Tilt & Glow Effect */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.15), transparent 40%);
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+        
+        .project-card:hover {
+            border-color: var(--color-secondary);
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .project-card-content {
+            position: relative;
+            z-index: 2; /* Ensure content is above the glow */
+        }
+
+        /* --- Experience Section --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* The central line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--color-bg-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            z-index: 1;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            z-index: 10;
+        }
+
+        /* The circle on the timeline */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--color-accent);
+            border: 4px solid var(--color-secondary);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        /* Adjust circle for even items */
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background: var(--color-bg-light);
+            border: 1px solid #334155;
+            border-radius: 1rem; /* 16px */
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            border-color: var(--color-accent);
+            transform: scale(1.02);
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--color-text-dim);
+        }
+
+        /* --- Volunteering Section --- */
+        .volunteering-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .volunteering-card {
+            background: var(--color-bg-light);
+            border: 1px solid #334155;
+            padding: 2rem;
+            border-radius: 1rem; /* 16px */
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .volunteering-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.1);
+        }
+        
+        .volunteering-card .event-icon {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+        
+        .volunteering-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .volunteering-card p {
+            font-size: 1rem;
+            color: var(--color-text-dim);
+        }
+        
+        /* --- Open Source Section --- */
+        .opensource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .opensource-card {
+            background: var(--color-bg-light);
+            border: 1px solid #334155;
+            padding: 2rem;
+            border-radius: 1rem; /* 16px */
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .opensource-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent);
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.1);
+        }
+        
+        .opensource-card .project-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+        
+        .opensource-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+            flex-grow: 1; /* Pushes link to bottom */
+        }
+        
+        .opensource-card a {
+            text-decoration: none;
+            color: var(--color-accent);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .opensource-card a:hover {
+            color: var(--color-secondary);
+        }
+
+
+        /* --- Certificates Section --- */
+        .certificates-gallery {
+            display: flex;
+            overflow-x: auto;
+            padding: 2rem 0;
+            /* For smooth scrolling on touch */
+            -webkit-overflow-scrolling: touch; 
+            /* Hide scrollbar */
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .certificates-gallery::-webkit-scrollbar {
+            display: none; /* Safari & Chrome */
+        }
+
+        .certificate-badge {
+            flex: 0 0 280px;
+            background: var(--color-bg-light);
+            border: 1px solid #334155;
+            border-radius: 1rem; /* 16px */
+            padding: 1.5rem;
+            margin-right: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .certificate-badge:last-child {
+            margin-right: 0;
+        }
+
+        .certificate-badge:hover {
+            transform: translateY(-8px) rotate(3deg);
+            border-color: var(--color-accent);
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.1);
+        }
+
+        .certificate-badge .badge-icon {
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-badge h3 {
+            font-size: 1.1rem;
+            color: var(--color-text);
+        }
+
+        /* --- Connect Section --- */
+        #connect {
+            text-align: center;
+        }
+        
+        #connect .container {
+            max-width: 700px;
+        }
+
+        #connect p {
+            font-size: 1.1rem;
+            color: var(--color-text-dim);
+            margin-bottom: 2.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .social-icon {
+            color: var(--color-text-dim);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .social-icon:hover {
+            color: var(--color-accent);
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .contact-info {
+            font-size: 1.1rem;
+            color: var(--color-text-dim);
+            margin-bottom: 3rem;
+        }
+
+        .contact-info a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            color: var(--color-accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            background: var(--color-primary);
+            border-top: 1px solid var(--color-bg-light);
+            position: relative;
+            z-index: 10;
+        }
+        
+        footer p {
+            color: var(--color-text-dim);
+            font-size: 0.9rem;
+        }
+        
+        footer p span {
+            color: var(--color-accent);
+        }
+
+        /* --- Scroll Animations --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in {
+            transform: translateY(20px);
+        }
+        
+        .slide-up {
+            transform: translateY(50px);
+        }
+        
+        .slide-left {
+            transform: translateX(-50px);
+        }
+        
+        .slide-right {
+            transform: translateX(50px);
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 960px) { /* New breakpoint for crowded nav */
+            #navbar ul li {
+                margin-left: 1rem;
+            }
+            #navbar ul li a {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 880px) { /* Fallback to hamburger sooner */
+             .hamburger-btn {
+                display: block;
+            }
+            #navbar ul {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 90%;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            /* Adjust nav font for smaller screens */
+            #navbar ul li {
+                margin-left: 1.5rem;
+            }
+            #navbar ul li a {
+                font-size: 0.9rem;
+            }
+            
+            /* Mobile Nav */
+            #navbar ul {
+                display: none;
+            }
+            
+            /* Hero */
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            #hero .tagline {
+                font-size: 1.25rem;
+            }
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            /* About */
+            #about .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .about-photo {
+                margin-bottom: 2rem;
+            }
+            
+            /* Stats */
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Experience Timeline */
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item:nth-child(odd) {
+                left: 0;
+            }
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            .timeline-item::after {
+                left: 21px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            /* Tweak nav for mid-sizes */
+            #navbar ul li {
+                margin-left: 1.5rem;
+            }
+            #navbar ul li a {
+                font-size: 0.9rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- Header -->
+    <header id="main-header">
+        <nav id="navbar" class="container">
+            <a href="#hero" class="logo">Shivam<span>.</span>dev</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#volunteering">Volunteering</a></li>
+                <li><a href="#opensource">Open Source</a></li>
+                <li><a href="#connect" class="btn btn-primary btn-small">Hire Me</a></li>
+            </ul>
+            <button class="hamburger-btn" aria-label="Open navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content animate-on-scroll fade-in">
+                <h1>Shivam Kumar</h1>
+                <p class="tagline">Building Scalable Web & Blockchain Experiences.</p>
+                <p class="intro-text">
+                    Third-year student at NIT Andhra Pradesh exploring full-stack and Web3 development. 
+                    Passionate about turning ideas into interactive, real-world applications.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#connect" class="btn btn-primary btn-glow">Hire Me</a>
+                    <!-- Update href to your actual resume file -->
+                    <a href="./Shivam.pdf" class="btn btn-secondary">Download Resume</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about">
+            <h2 class="section-title animate-on-scroll slide-up">About Me</h2>
+            <div class="container">
+                <div class="about-photo animate-on-scroll slide-left">
+                    <img src="./MYIMG.jpg" alt="" class="about-photo animate-on-scroll slide-left">
+                </div>
+                <div class="about-content animate-on-scroll slide-right">
+                    <h3>Hi, I’m Shivam Kumar...</h3>
+                    <p>
+                        A tech enthusiast and full-stack developer passionate about building impactful digital products. 
+                        I enjoy problem-solving, developing efficient backend systems, and experimenting with 
+                        blockchain and decentralized apps.
+                    </p>
+                    <p>
+                        I’ve explored, contributed to, and built a wide range of projects across Web3, AI, and full-stack development
+                        — from decentralized marketplaces to cloud-native tools.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats">
+            <h2 class="section-title animate-on-scroll slide-up">Key Stats</h2>
+            <div class="container">
+                <div class="stats-grid animate-on-scroll slide-up">
+                    <div class="stat-item">
+                        <h2>130+</h2>
+                        <p>Total Projects Explored</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>5+</h2>
+                        <p>Open-Source Contributions</p>
+                    </div>
+                    <div class="stat-item">
+                        <h2>40+</h2>
+                        <p>Personal Builds(minor + major)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title animate-on-scroll slide-up">My Skillset</h2>
+            <div class="container">
+                <div class="skills-grid">
+                    <div class="skill-card animate-on-scroll slide-up" style="transition-delay: 100ms;">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m3 0l3 2.25-3 2.25m3 0l3 2.25-3 2.25M6.75 15l3-2.25-3-2.25m9-1.5l-3 2.25 3 2.25m-3 0l-3 2.25 3 2.25m-3 0l-3 2.25 3 2.25M9 3l-3 2.25 3 2.25m0 0l3 2.25-3 2.25m3 0l3 2.25-3 2.25M12 3l3 2.25-3 2.25m0 0l-3 2.25 3 2.25m-3 0l-3 2.25 3 2.25m6-1.5l-3 2.25 3 2.25m0 0l3 2.25-3 2.25m-3 0l-3 2.25 3 2.25m0 0l3-2.25-3-2.25z" /></svg>
+                            Programming
+                        </h3>
+                        <ul>
+                            <li>Java</li>
+                            <li>JavaScript</li>
+                            <li>TypeScript</li>
+                            <li>Solidity</li>
+                            <li>SQL</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card animate-on-scroll slide-up" style="transition-delay: 200ms;">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5 0l-4.5 16.5" /></svg>
+                            Frontend
+                        </h3>
+                        <ul>
+                            <li>React.js & Next.js</li>
+                            <li>Tailwind CSS</li>
+                            <li>Ethers.js</li>
+                            <li>Socket.io & Leaflet</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card animate-on-scroll slide-up" style="transition-delay: 300ms;">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5v2.25m0-2.25l2.25 1.313M12 19.5l2.25-1.313M12 19.5v-2.25m0 2.25L9.75 18.188M12 4.5l2.25 1.313M12 4.5v2.25m0-2.25L9.75 5.813M3 12l2.25 1.313M3 12L.75 10.688M3 12v2.25m0-2.25L.75 13.313M21 12l-2.25 1.313M21 12l2.25-1.313M21 12v2.25m0-2.25l2.25 1.313M12 9.75l-2.25-1.313M12 9.75L9.75 8.438M12 9.75v2.25m0-2.25L14.25 8.438M12 14.25L9.75 15.563M12 14.25v-2.25m0 2.25l2.25 1.313M12 14.25L14.25 15.563" /></svg>
+                            Blockchain Tools
+                        </h3>
+                        <ul>
+                            <li>Ethereum & Avalanche</li>
+                            <li>Solidity & Ethers.js</li>
+                            <li>Superfluid & Chainlink</li>
+                            <li>OpenZeppelin</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card animate-on-scroll slide-up" style="transition-delay: 400ms;">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-3.75 2.25M21.75 12l-4.179-2.25m0 0l-5.571 3-5.571-3m11.142 0L12 16.5l-5.571-3M21.75 12l-4.179 2.25m0 0l-5.571 3-5.571-3m11.142 0L12 21.75l-5.571-3.M21.75 12l-4.179 2.25" /></svg>
+                            Backend & Tools
+                        </h3>
+                        <ul>
+                            <li>Node.js & Express</li>
+                            <li>MongoDB & Firebase</li>
+                            <li>Appwrite & Docker</li>
+                            <li>Git, GitHub & CI/CD</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="skill-card animate-on-scroll slide-up" style="transition-delay: 500ms; margin-top: 2rem; text-align: center;">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" /></svg>
+                        Problem Solving
+                    </h3>
+                    <p style="font-size: 1.1rem; color: var(--color-text); margin-top: 1rem;">
+                        600+ DSA Problems Solved
+                        <br>
+                        (LeetCode 1550+ Rating)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="section-title animate-on-scroll slide-up">Project Highlights</h2>
+            <div class="container projects-grid">
+                
+                <div class="project-card animate-on-scroll slide-up" style="transition-delay: 100ms;">
+                    <div class="project-card-content">
+                        <h3>🪙 Web3 Marketplace</h3>
+                        <p>Decentralized platform for NFT and tokenized service trading.</p>
+                        <div class="tech-stack">Tech: React, Solidity, Ethers.js, OpenZeppelin</div>
+                        <div class="project-links">
+                            <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card animate-on-scroll slide-up" style="transition-delay: 200ms;">
+                    <div class="project-card-content">
+                        <h3>⚡ Superfluid Streaming dApp</h3>
+                        <p>Real-time token flow system built on Ethereum for subscriptions.</p>
+                        <div class="tech-stack">Tech: Next.js, Superfluid, Solidity, Avalanche</div>
+                        <div class="project-links">
+                            <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card animate-on-scroll slide-up" style="transition-delay: 300ms;">
+                    <div class="project-card-content">
+                        <h3>☁️ WEB3Drive</h3>
+                        <p>Secure decentralized storage system with wallet integration.</p>
+                        <div class="tech-stack">Tech: React, Node.js, Ethers.js, Appwrite, Firebase</div>
+                        <div class="project-links">
+                            <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll slide-up" style="transition-delay: 400ms;">
+                    <div class="project-card-content">
+                        <h3>🧠 InPactAI</h3>
+                        <p>AI-driven social impact platform (Hackathon Project).</p>
+                        <div class="tech-stack">Tech: React, Node.js, MongoDB, Gemini API</div>
+                        <div class="project-links">
+                            <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="project-card animate-on-scroll slide-up" style="transition-delay: 600ms;">
+                    <div class="project-card-content">
+                        <h3>🎮 GameForge</h3>
+                        <p>Blockchain-based gaming ecosystem prototype for asset tokenization.</p>
+                        <div class="tech-stack">Tech: React, Solidity, Node.js, Ethers.js</div>
+                        <div class="project-links">
+                            <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title animate-on-scroll slide-up">Experience</h2>
+            <div class="container">
+                <div class="timeline">
+                    
+                    <div class="timeline-item animate-on-scroll slide-right">
+                        <div class="timeline-content">
+                            <h3>GirlScript Summer of Code (GSSoC 2025)</h3>
+                            <div class="date">Open Source Contributor</div>
+                            <p>Contributed to large open-source codebases, implemented new features, and resolved 10+ issues.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item animate-on-scroll slide-left">
+                        <div class="timeline-content">
+                            <h3>Jijiwisha Society</h3>
+                            <div class="date">Software Developer Intern</div>
+                            <p>Built a full-stack MERN website, improving user engagement by 25% and streamlining operations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll slide-right">
+                        <div class="timeline-content">
+                            <h3>AI & Robotics Club, NIT AP</h3>
+                            <div class="date">Web Development Lead</div>
+                            <p>Led a 5-member team to build the official club website, gaining 10K+ views and top 3 Google ranking.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- Volunteering Section -->
+        <section id="volunteering">
+            <h2 class="section-title animate-on-scroll slide-up">Volunteering</h2>
+            <div class="container">
+                <div class="volunteering-grid">
+                    <div class="volunteering-card animate-on-scroll slide-up" style="transition-delay: 100ms;">
+                        <div class="event-icon">🎤</div>
+                        <h3>TEDx NIT Andhra Pradesh</h3>
+                        <p>Website Developer (2024, 2025)</p>
+                    </div>
+                    <div class="volunteering-card animate-on-scroll slide-up" style="transition-delay: 200ms;">
+                        <div class="event-icon">💡</div>
+                        <h3>Techkriya 2024</h3>
+                        <p>Website Developer</p>
+                    </div>
+                    <div class="volunteering-card animate-on-scroll slide-up" style="transition-delay: 300ms;">
+                        <div class="event-icon">🎉</div>
+                        <h3>TechFest 2024</h3>
+                        <p>Website Developer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Open Source Section -->
+<section id="opensource">
+  <h2 class="section-title animate-on-scroll slide-up">Open Source Contributions</h2>
+  <p style="text-align: center; max-width: 600px; margin: -2rem auto 3rem; color: var(--color-text-dim);">
+    Active contributor to OHC Network, ChainSafe, Aossie, Termix, SimpMusic, and other open-source projects.
+  </p>
+
+  <div class="container opensource-grid">
+
+    <div class="opensource-card animate-on-scroll slide-up" style="transition-delay: 100ms;">
+      <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.6-3.751A11.959 11.959 0 0115.502 6a11.99 11.99 0 00-4.002-1.285A11.959 11.959 0 0112 2.714z" />
+      </svg>
+      <h3>OHC Network</h3>
+      <a href="https://github.com/ohcnetwork/care_fe" target="_blank" rel="noopener noreferrer">View Contributions ↗</a>
+    </div>
+
+    <div class="opensource-card animate-on-scroll slide-up" style="transition-delay: 200ms;">
+      <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+      </svg>
+      <h3>ChainSafe</h3>
+      <a href="https://github.com/ChainSafe/lodestar" target="_blank" rel="noopener noreferrer">View Contributions ↗</a>
+    </div>
+
+    <div class="opensource-card animate-on-scroll slide-up" style="transition-delay: 300ms;">
+      <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+      </svg>
+      <h3>Aossie</h3>
+      <a href="https://github.com/AOSSIE" target="_blank" rel="noopener noreferrer">View Contributions ↗</a>
+    </div>
+
+    <div class="opensource-card animate-on-scroll slide-up" style="transition-delay: 400ms;">
+      <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-3.75 2.25M21.75 12l-4.179-2.25" />
+      </svg>
+      <h3>Termix</h3>
+      <a href="https://github.com/Termix-SSH/Support" target="_blank" rel="noopener noreferrer">View Contributions ↗</a>
+    </div>
+
+    <div class="opensource-card animate-on-scroll slide-up" style="transition-delay: 500ms;">
+      <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M21.75 9v.906a2.25 2.25 0 01-1.183 1.981l-6.478 3.488M2.25 9v.906a2.25 2.25 0 001.183 1.981l6.478 3.488m8.839 2.51l-4.66-2.51m0 0l-4.66 2.51m4.66-2.51v6.585a2.25 2.25 0 01-1.183 1.981l-6.478 3.488a2.25 2.25 0 01-2.316 0l-6.478-3.488A2.25 2.25 0 012.25 16.585v-6.585" />
+      </svg>
+      <h3>SimpMusic</h3>
+      <a href="https://github.com/maishivamhoo123/SimpMusic" target="_blank" rel="noopener noreferrer">View Contributions ↗</a>
+    </div>
+
+    <div class="opensource-card animate-on-scroll slide-up" style="transition-delay: 600ms;">
+      <svg class="project-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h6m3-3.75l-3 3m3 0l-3-3m-9.75 0h19.5a2.25 2.25 0 012.25 2.25v3.75a2.25 2.25 0 01-2.25 2.25H2.25a2.25 2.25 0 01-2.25-2.25v-3.75a2.25 2.25 0 012.25-2.25z" />
+      </svg>
+      <h3>Other Projects</h3>
+      <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer">View All ↗</a>
+    </div>
+
+  </div>
+</section>
+
+
+        <!-- Certificates Section -->
+        <section id="certificates">
+            <h2 class="section-title animate-on-scroll slide-up">Achievements</h2>
+            <div class="container animate-on-scroll fade-in">
+                <div class="certificates-gallery">
+                    <div class="certificate-badge">
+                        <div class="badge-icon">🏆</div>
+                        <h3>Winner – Open Source Hackathon 2025</h3>
+                    </div>
+                    <div class="certificate-badge">
+                        <div class="badge-icon">📜</div>
+                        <h3>FreeCodeCamp JavaScript DSA Certification</h3>
+                    </div>
+                    <div class="certificate-badge">
+                        <div class="badge-icon">🥇</div>
+                        <h3>Best Performer at Techkriya 2024</h3>
+                    </div>
+                    <div class="certificate-badge">
+                        <div class="badge-icon">💻</div>
+                        <h3>LeetCode Badges & Top Contest Rating</h3>
+                    </div>
+                    <div class="certificate-badge">
+                        <div class="badge-icon">🚀</div>
+                        <h3>Hackathon & Ideathon Participant</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section id="connect">
+            <div class="container animate-on-scroll slide-up">
+                <h2 class="section-title">Get In Touch</h2>
+                <p>
+                    I'm currently seeking internship opportunities in Software Development and Blockchain. 
+                    Let's connect and build something amazing together!
+                </p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/shivam-kumar-559417290" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="https://github.com/maishivamhoo123" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.109-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://leetcode.com/u/maishivamhoo" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LeetCode">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-1.383 1.375v18.25a1.374 1.374 0 0 0 1.383 1.375h7.034a1.374 1.374 0 0 0 1.383-1.375V1.375A1.374 1.374 0 0 0 20.517 0h-7.034zM2.816 13.09c.144-.224.288-.448.461-.64a1.374 1.374 0 0 1 1.928-.32L10.5 16.002V2.75a1.374 1.374 0 0 0-1.375-1.375H2.094a1.374 1.374 0 0 0-1.375 1.375v17.5c0 .76.616 1.375 1.375 1.375h7.031a1.374 1.374 0 0 0 1.375-1.375v-3.878l-5.38-3.908c-.62-.448-1.464-.32-1.928.32z"/></svg>
+                    </a>
+                </div>
+                
+                <div class="contact-info">
+                    <a href="mailto:kumarshivam45226@gmail.com">kumarshivam45226@gmail.com</a>
+                </div>
+
+                <a href="#connect" class="btn btn-primary btn-glow">Hire Me</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Shivam Kumar. Built with <span>&hearts;</span> and pure JS.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* --- Particle Canvas Animation --- */
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            
+            function setCanvasSize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            setCanvasSize();
+
+            class Particle {
+                constructor(x, y, size, color, speedX, speedY) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = size;
+                    this.color = color;
+                    this.speedX = speedX;
+                    this.speedY = speedY;
+                }
+                
+                update() {
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                let numberOfParticles = (canvas.width * canvas.height) / 15000;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let size = Math.random() * 1.5 + 0.5;
+                    let x = Math.random() * (canvas.width - size * 2) + size;
+                    let y = Math.random() * (canvas.height - size * 2) + size;
+                    let speedX = (Math.random() * 0.4) - 0.2;
+                    let speedY = (Math.random() * 0.4) - 0.2;
+                    let color = 'rgba(56, 189, 248, 0.8)'; // --color-secondary
+                    particles.push(new Particle(x, y, size, color, speedX, speedY));
+                }
+            }
+
+            function connectParticles() {
+                let opacity;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let distance = Math.sqrt(
+                            Math.pow(particles[a].x - particles[b].x, 2) +
+                            Math.pow(particles[a].y - particles[b].y, 2)
+                        );
+                        
+                        if (distance < 120) {
+                            opacity = 1 - (distance / 120);
+                            ctx.strokeStyle = `rgba(0, 188, 212, ${opacity})`; // --color-accent
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let particle of particles) {
+                    particle.update();
+                    particle.draw();
+                }
+                connectParticles();
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
+            
+            window.addEventListener('resize', () => {
+                setCanvasSize();
+                initParticles();
+            });
+
+            /* --- Header Scroll Effect --- */
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            /* --- Mobile Navigation --- */
+            const hamburgerBtn = document.querySelector('.hamburger-btn');
+            const navLinks = document.querySelector('.nav-links');
+            const navItems = document.querySelectorAll('.nav-links li a');
+
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.toggle('open');
+                navLinks.classList.toggle('nav-open');
+            });
+            
+            // Close nav when a link is clicked
+            navItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburgerBtn.classList.remove('open');
+                    navLinks.classList.remove('nav-open');
+                });
+            });
+
+            /* --- Smooth Scroll (already in navItems) --- */
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            /* --- Scroll-Triggered Animations --- */
+            const scrollElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+
+            const displayScrollElement = (el) => {
+                el.classList.add('visible');
+            };
+
+            const hideScrollElement = (el) => {
+                el.classList.remove('visible');
+            };
+            
+            const handleScrollAnimation = () => {
+                scrollElements.forEach(el => {
+                    if (elementInView(el, 1.1)) { // Start animation a bit before it's fully in view
+                        displayScrollElement(el);
+                    } 
+                    // Optional: remove class if you want it to re-animate
+                    // else { hideScrollElement(el); } 
+                });
+            };
+            
+            window.addEventListener('scroll', handleScrollAnimation);
+            // Trigger once on load for elements already in view
+            handleScrollAnimation();
+
+
+            /* --- Project Card 3D Tilt Effect --- */
+            const projectCards = document.querySelectorAll('.project-card');
+
+            projectCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const width = rect.width;
+                    const height = rect.height;
+
+                    const rotateX = -(y - height / 2) / (height / 2) * 10; // Max 10deg tilt
+                    const rotateY = (x - width / 2) / (width / 2) * 10;
+                    
+                    // Update mouse position for glow
+                    card.style.setProperty('--mouse-x', `${(x / width) * 100}%`);
+                    card.style.setProperty('--mouse-y', `${(y / height) * 100}%`);
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
+
+
+
+
